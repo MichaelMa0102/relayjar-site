@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Relay Can, a student-designed prototype for supervised practice with a two-handed jar turn.">
+  <meta name="theme-color" content="#081922">
+  <title>Relay Can — A two-handed practice prototype</title>
+  <link rel="stylesheet" href="product.css">
+  <script defer src="turn-demo.js"></script>
+  <script defer src="wired-cad-mesh.js"></script>
+  <script defer src="product.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="#main"><span class="logo-mark" aria-hidden="true"></span>Relay Can</a>
+      <nav aria-label="Main navigation">
+        <a href="#design">Mechanism</a>
+        <a href="#log">Design log</a>
+        <a href="#evidence">Evidence</a>
+      </nav>
+      <a class="header-action" href="#try">Try a turn <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="meta hero-meta">Team RelayJar <span></span> R3.1 prototype</p>
+          <h1 id="hero-title">Give each<br>hand <em>a job.</em></h1>
+          <p class="hero-intro">One hand steadies the jar. The other turns the lid. Relay Can lets us explore how much support to give the holding hand during supervised practice after stroke.</p>
+          <a class="button button-bright" href="#try">Try a turn <span aria-hidden="true">↘</span></a>
+        </div>
+        <figure class="hero-figure">
+          <div class="hero-halo" aria-hidden="true"></div>
+          <img src="relay-can-orbital.webp" alt="R3.1 CAD rendering showing the captive lid, grip and flared selector base." width="888" height="1340" fetchpriority="high">
+          <figcaption>R3.1 CAD render</figcaption>
+        </figure>
+      </div>
+      <div class="wrap hero-facts">
+        <div><strong>3</strong><span>Base support levels</span></div>
+        <div><strong>1</strong><span>Lid preset</span></div>
+        <div><strong>2</strong><span>Separate angle readings</span></div>
+      </div>
+    </section>
+
+    <section class="workbench section-padding" id="try" aria-labelledby="try-title">
+      <div class="wrap">
+        <div class="split-heading">
+          <h2 id="try-title">Try the turn.</h2>
+          <p>See how holding and turning work together. Change the base support and watch the lid and core move on separate dials.</p>
+        </div>
+        <div class="training" id="turn-demo" aria-describedby="training-instructions">
+          <div class="training-display">
+            <p class="meta simulation-label">Simulated input · Illustrative angles</p>
+            <div class="training-visual" id="training-visual" aria-hidden="true">
+              <div class="dial dial-lid"><i class="needle"></i></div>
+              <div class="dial dial-core"><i class="needle"></i></div>
+              <span class="dial-center"></span>
+              <span class="dial-zero">0°</span>
+              <span class="dial-goal">60°</span>
+            </div>
+            <dl class="training-values">
+              <div><dt>Lid turn</dt><dd id="training-cap-value">0°</dd></div>
+              <div><dt>Core movement</dt><dd id="training-core-value">0°</dd></div>
+              <div><dt>Accepted turns</dt><dd><output id="training-score" aria-live="off">0</output></dd></div>
+            </dl>
+          </div>
+          <div class="training-controls">
+            <fieldset class="support-toggle">
+              <legend>Base support</legend>
+              <div>
+                <label><input type="radio" name="assist" value="low"><span>Low</span></label>
+                <label><input type="radio" name="assist" value="medium" checked><span>Medium</span></label>
+                <label><input type="radio" name="assist" value="high"><span>High</span></label>
+              </div>
+            </fieldset>
+            <button class="hold-button" type="button" id="training-hold" aria-pressed="false">Hold the jar</button>
+            <div class="training-slider">
+              <label for="training-lid">Turn the lid</label>
+              <input type="range" id="training-lid" min="0" max="65" step="1" value="0">
+              <div aria-hidden="true"><span>0°</span><span>65°</span></div>
+            </div>
+            <p class="training-status" id="training-status" role="status" aria-live="polite">Hold the jar to begin.</p>
+            <button class="reset-button" type="button" id="training-reset">Reset motion <span aria-hidden="true">↺</span></button>
+            <p id="training-instructions" class="micro">Select Hold the jar and turn toward 60°. Return to zero and switch off the hold before the next turn.</p>
+            <noscript><p>Enable JavaScript to use the dials.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="design section-padding" id="design" aria-labelledby="design-title">
+      <div class="wrap">
+        <div class="split-heading">
+          <h2 id="design-title">See what moves.</h2>
+          <p>A manual selector varies friction at the base while keeping the lid preset. The design tracks the lid relative to the core and the core relative to the shell.</p>
+        </div>
+        <div class="assembly">
+          <figure class="assembly-figure">
+            <figcaption id="assembly-revision">R3.1 CAD · Selected components</figcaption>
+            <canvas id="exploded-model" role="img" aria-label="Interactive R3.1 model showing the lid, grip and base. Move the controls to rotate or pull apart the assembly."></canvas>
+            <span class="assembly-indicator" id="assembly-indicator" aria-hidden="true">ASSEMBLED</span>
+            <noscript><p>Enable JavaScript to explore the assembly.</p></noscript>
+          </figure>
+          <div class="assembly-tools">
+            <div class="assembly-mode" role="group" aria-label="Assembly state">
+              <button type="button" id="assembled" aria-pressed="true">Assembled</button>
+              <button type="button" id="separated" aria-pressed="false">Exploded</button>
+            </div>
+            <label for="spread">Disassembly</label>
+            <input type="range" id="spread" min="0" max="100" value="0">
+            <label for="orbit">View angle</label>
+            <input type="range" id="orbit" min="-180" max="180" value="-24">
+            <div class="assembly-parts" role="group" aria-label="Highlight a part">
+              <button type="button" data-part="cap" aria-pressed="false"><i></i><span><strong>Captive lid</strong><small>Stays attached between turns.</small></span><b aria-hidden="true">↗</b></button>
+              <button type="button" data-part="cam" aria-pressed="false"><i></i><span><strong>Lid guide and stop</strong><small>Design target near 60°, stop near 65°.</small></span><b aria-hidden="true">↗</b></button>
+              <button type="button" data-part="grip" aria-pressed="false"><i></i><span><strong>Grip and motion sensing</strong><small>Designed to detect grip and read both angles.</small></span><b aria-hidden="true">↗</b></button>
+              <button type="button" data-part="assist" aria-pressed="false"><i></i><span><strong>Assistance selector</strong><small>Lift, choose a level, and lock it.</small></span><b aria-hidden="true">↗</b></button>
+              <button type="button" data-part="base" aria-pressed="false"><i></i><span><strong>Fixed shell</strong><small>Houses the electronics and rear USB-C port.</small></span><b aria-hidden="true">↗</b></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="design-log section-padding" id="log" aria-labelledby="log-title">
+      <div class="wrap">
+        <div class="split-heading">
+          <h2 id="log-title">From bench to jar.</h2>
+          <p>The design changed as we worked out what to measure, where to hold, and where to put the feedback.</p>
+        </div>
+        <ol class="log-grid">
+          <li>
+            <figure class="log-image log-rig"><img src="relay-can-v1-cutaway.webp" width="762" height="618" alt="V1 CAD cutaway with the grip, lid and separate measurement locations exposed." loading="lazy"></figure>
+            <p class="meta"><span>V1</span> Test rig design</p>
+            <h3>Separate the measurements.</h3>
+            <p>The tabletop rig gave the lid, base and grip their own measurement locations.</p>
+          </li>
+          <li>
+            <figure class="log-image log-cup"><img src="development-v2.webp" width="684" height="684" alt="V2 design concept with a compact cup silhouette and a small front screen." loading="lazy"></figure>
+            <p class="meta"><span>V2</span> Cup concept</p>
+            <h3>Find a comfortable grip.</h3>
+            <p>The cup design narrowed the body. Paper templates helped us plan the grip and check where the screen would sit.</p>
+          </li>
+          <li>
+            <figure class="log-image log-wired"><img src="relay-can-port.webp" width="1250" height="710" alt="R3.1 CAD detail showing the reserved rear USB-C location in the fixed base." loading="lazy"></figure>
+            <p class="meta"><span>R3.1</span> Wired design</p>
+            <h3>Move feedback out of the way.</h3>
+            <p>A life-size paper model led us to put the exercise on a nearby computer and plan a separate settings module for the jar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="wrap practice-layout">
+        <div class="practice-visual">
+          <figure class="game-preview">
+            <img src="harbor-preview.webp" width="1100" height="610" alt="A boat in a marked channel between rocky islands in the RelayJar Harbor browser game." loading="eager" decoding="async">
+            <figcaption>RelayJar Harbor · Lighthouse Route</figcaption>
+          </figure>
+          <figure class="setup-preview">
+            <img src="settings-pod-studio.webp" width="717" height="499" alt="CAD model of the detachable settings pod." loading="eager" decoding="async">
+            <figcaption>Detachable settings display · CAD</figcaption>
+          </figure>
+        </div>
+        <div class="practice-copy">
+          <h2 id="practice-title">Hands on the jar.<br>Eyes on the task.</h2>
+          <p>The computer shows the exercise and larger feedback. A detachable display on the jar is planned for the assistance level and connection status.</p>
+          <p>In RelayJar Harbor, steer through buoys, line up with a dock, or time a turn to collect drifting lights.</p>
+          <a class="button button-bright" href="https://michaelma0102.github.io/relayjar-harbor/" aria-describedby="game-instructions">Play RelayJar Harbor <span aria-hidden="true">↗</span></a>
+          <p class="micro" id="game-instructions">The game opens in Chinese. Use the slider or hold the left or right arrow key to steer. Press Home or tap <span lang="zh-CN">回零</span> to return to zero.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="evidence section-padding" id="evidence" aria-labelledby="evidence-title">
+      <div class="wrap">
+        <div class="split-heading">
+          <h2 id="evidence-title">What’s on the bench.</h2>
+          <p>Relay Can is a student prototype. The team is moving from fit checks and software trials to an assembled bottle.</p>
+        </div>
+        <div class="evidence-grid">
+          <article><h3>Physical samples</h3><p>Life-size paper model, printed hole gauge and follower cup.</p></article>
+          <article><h3>Digital checks</h3><p>CAD clearances and USB feedback tested with simulated inputs.</p></article>
+          <article><h3>Next measurements</h3><p>Base breakaway at three settings, lid startup torque, and on-device counting against video.</p></article>
+        </div>
+        <div class="credits">
+          <section aria-labelledby="team-title">
+            <h3 id="team-title">Team RelayJar</h3>
+            <p>We started with an ordinary jar and asked if we could make it easier to hold steady at the same lid setting.</p>
+            <p>Four students working across systems testing, mechanics, sourcing and market research, and interaction design.</p>
+          </section>
+          <section aria-labelledby="research-title">
+            <h3 id="research-title">Research behind the task</h3>
+            <ul>
+              <li><a href="https://doi.org/10.1080/09638280802358357">Wu et al. · Two-handed jar opening after stroke</a></li>
+              <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9638932/">Johnson et al. · Bimanual assessment</a></li>
+              <li><a href="https://doi.org/10.1177/2055668317729637">Hussain et al. · The SITAR instrumented jar</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="logo" href="#main"><span class="logo-mark" aria-hidden="true"></span>Relay Can</a>
+      <p>Student review draft. OpenAI Codex assisted with the site, copy and CAD visuals.</p>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
