@@ -6,8 +6,9 @@
   <meta name="description" content="Explore Relay Can, a student-designed prototype for supervised practice with a two-handed jar turn." data-zh-content="了解接力罐。学生团队设计的双手拧罐练习样机，面向监督下的练习。">
   <meta name="theme-color" content="#081922">
   <title data-zh="接力罐 · 双手协调练习样机">Relay Can — A two-handed practice prototype</title>
-  <link rel="stylesheet" href="product.css?v=20261210">
+  <link rel="stylesheet" href="product.css?v=20261210-shore">
   <script defer src="language.js?v=20261210"></script>
+  <script defer src="scenic-motion.js?v=20261210-shore"></script>
   <script defer src="turn-demo.js?v=20261210"></script>
   <script defer src="wired-cad-mesh.js"></script>
   <script defer src="product.js?v=20261210"></script>
@@ -36,26 +37,52 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-layout">
-        <div class="hero-copy">
-          <p class="meta hero-meta"><span data-zh="RelayJar 团队">Team RelayJar</span> <span class="hero-meta-separator" aria-hidden="true"></span> <span data-zh="R3.1 样机">R3.1 prototype</span></p>
-          <h1 id="hero-title"><span data-zh="稳住罐身，">Give each</span><br><span data-zh="再">hand </span><em data-zh="拧盖。">a job.</em></h1>
-          <p class="hero-intro" data-zh="一只手稳住罐身，另一只手拧盖。接力罐用于探索在监督下进行卒中后双手练习时，稳罐手需要多少辅助。">One hand steadies the jar. The other turns the lid. Relay Can lets us explore how much support to give the holding hand during supervised practice after stroke.</p>
-          <a class="button button-bright" href="#try"><span data-zh="试着拧一次">Try a turn</span> <span aria-hidden="true">↘</span></a>
+    <div class="shore-story">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="shore-media" aria-hidden="true">
+          <video id="shore-video" width="1672" height="941" muted loop playsinline preload="none" poster="harbor-shore.webp" data-src="harbor-shore-loop.mp4" aria-hidden="true"></video>
         </div>
-        <figure class="hero-figure">
-          <div class="hero-halo" aria-hidden="true"></div>
-          <img src="relay-can-orbital.webp" alt="R3.1 CAD rendering showing the captive lid, grip and flared selector base." data-zh-alt="R3.1 CAD 图，展示防脱盖、握持区与带档位拨片的底座。" width="888" height="1340" fetchpriority="high">
-          <figcaption data-zh="R3.1 CAD 渲染图">R3.1 CAD render</figcaption>
-        </figure>
-      </div>
-      <div class="wrap hero-facts">
-        <div><strong>3</strong><span data-zh="档底座助稳">Base support levels</span></div>
-        <div><strong>1</strong><span data-zh="种盖端预设">Lid preset</span></div>
-        <div><strong>2</strong><span data-zh="路独立角度读数">Separate angle readings</span></div>
-      </div>
-    </section>
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="meta hero-meta"><span data-zh="RelayJar 团队">Team RelayJar</span><span class="hero-meta-separator" aria-hidden="true"></span><span data-zh="R3.1 样机">R3.1 prototype</span></p>
+            <h1 id="hero-title"><span data-zh="稳住罐身，">Give each hand</span> <em data-zh="再拧盖。">a job.</em></h1>
+            <p class="hero-intro" data-zh="一只手稳住罐身，另一只手拧盖。接力罐用于探索在监督下进行卒中后双手练习时，稳罐手需要多少辅助。">One hand steadies the jar. The other turns the lid. Relay Can explores how much support to give the holding hand during supervised practice after stroke.</p>
+          </div>
+          <figure class="hero-figure">
+            <img src="relay-can-studio.webp" alt="R3.1 CAD rendering showing the captive lid, grip and selector base." data-zh-alt="R3.1 CAD 图，展示防脱盖、握持区与助稳拨片底座。" width="780" height="1310" fetchpriority="high">
+            <figcaption data-zh="R3.1 CAD 渲染">R3.1 CAD render</figcaption>
+          </figure>
+          <a class="shore-button" href="#overview"><span data-zh="探索接力罐">Explore Relay Can</span><span aria-hidden="true">↓</span></a>
+          <button id="shore-motion" class="shore-motion" type="button" hidden>
+            <span class="motion-icon" aria-hidden="true"></span>
+            <span id="shore-motion-label">Pause motion</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="overview" class="shore-overview" aria-labelledby="overview-title">
+        <div class="wrap overview-inner">
+          <h2 id="overview-title" data-zh="一次拧盖，三种看法。">One turn, three perspectives.</h2>
+          <div class="overview-cards">
+            <a class="overview-card" href="#try">
+              <h3 data-zh="三档助稳">Three support levels</h3>
+              <p data-zh="盖端预设不变。换三档底座助稳，试试稳罐难度怎么变。">Keep the lid preset and try how three base settings change the work of the holding hand.</p>
+              <span class="overview-link"><span data-zh="试着拧一次">Try a turn</span><b aria-hidden="true">↘</b></span>
+            </a>
+            <a class="overview-card" href="#design">
+              <h3 data-zh="两路读角">Two angle readings</h3>
+              <p data-zh="分别看罐盖转了多少，以及罐芯有没有跟转。可拆开或放大模型。">See the lid turn and the core follow separately. Pull apart the CAD model to see what moves.</p>
+              <span class="overview-link"><span data-zh="查看结构">Inspect the model</span><b aria-hidden="true">↘</b></span>
+            </a>
+            <a class="overview-card" href="#practice">
+              <h3 data-zh="看得见的反馈">Feedback in view</h3>
+              <p data-zh="手留在罐子上，眼睛看外接屏。在灯塔群岛里体会盖角怎么控制小船。">Keep both hands on the jar and watch the computer. See how a lid turn can steer a boat in RelayJar Harbor.</p>
+              <span class="overview-link"><span data-zh="查看训练画面">See the exercise</span><b aria-hidden="true">↘</b></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <section class="workbench section-padding" id="try" aria-labelledby="try-title">
       <div class="wrap">
@@ -226,7 +253,7 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <a class="logo" href="#main"><span class="logo-mark" aria-hidden="true"></span><span data-zh="接力罐">Relay Can</span></a>
-      <p data-zh="学生审阅稿。OpenAI Codex 辅助了网站制作、文案和 CAD 视觉呈现。">Student review draft. OpenAI Codex assisted with the site, copy and CAD visuals.</p>
+      <p data-zh="学生审阅稿。OpenAI Codex 辅助制作网站、文案和 CAD 图。海岸场景由 ImageGen 生成。">Student review draft. OpenAI Codex assisted with the site, copy and CAD visuals. The coastal scene was created with ImageGen.</p>
       <a href="#main" data-zh="回到顶部 ↑">Back to top ↑</a>
     </div>
   </footer>
