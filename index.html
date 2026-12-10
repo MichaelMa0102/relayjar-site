@@ -3,25 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Relay Can, a student-designed prototype for supervised practice with a two-handed jar turn.">
+  <meta name="description" content="Explore Relay Can, a student-designed prototype for supervised practice with a two-handed jar turn." data-zh-content="了解接力罐。学生团队设计的双手拧罐练习样机，面向监督下的练习。">
   <meta name="theme-color" content="#081922">
-  <title>Relay Can — A two-handed practice prototype</title>
-  <link rel="stylesheet" href="product.css">
-  <script defer src="turn-demo.js"></script>
+  <title data-zh="接力罐 · 双手协调练习样机">Relay Can — A two-handed practice prototype</title>
+  <link rel="stylesheet" href="product.css?v=20261210">
+  <script defer src="language.js?v=20261210"></script>
+  <script defer src="turn-demo.js?v=20261210"></script>
   <script defer src="wired-cad-mesh.js"></script>
-  <script defer src="product.js"></script>
+  <script defer src="product.js?v=20261210"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="logo" href="#main"><span class="logo-mark" aria-hidden="true"></span>Relay Can</a>
-      <nav aria-label="Main navigation">
-        <a href="#design">Mechanism</a>
-        <a href="#log">Design log</a>
-        <a href="#evidence">Evidence</a>
+      <a class="logo" href="#main"><span class="logo-mark" aria-hidden="true"></span><span data-zh="接力罐">Relay Can</span></a>
+      <nav aria-label="Main navigation" data-zh-aria-label="主导航">
+        <a href="#design" data-zh="机械结构">Mechanism</a>
+        <a href="#log" data-zh="设计演进">Design log</a>
+        <a href="#evidence" data-zh="验证进度">Evidence</a>
       </nav>
-      <a class="header-action" href="#try">Try a turn <span aria-hidden="true">↗</span></a>
+      <div class="header-tools">
+        <label class="language-picker" hidden>
+          <span class="sr-only" data-zh="网页语言">Website language</span>
+          <select id="site-language">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-CN">简体中文</option>
+          </select>
+        </label>
+        <a class="header-action" href="#try"><span data-zh="试着拧一次">Try a turn</span> <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </header>
 
@@ -29,33 +39,33 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-layout">
         <div class="hero-copy">
-          <p class="meta hero-meta">Team RelayJar <span></span> R3.1 prototype</p>
-          <h1 id="hero-title">Give each<br>hand <em>a job.</em></h1>
-          <p class="hero-intro">One hand steadies the jar. The other turns the lid. Relay Can lets us explore how much support to give the holding hand during supervised practice after stroke.</p>
-          <a class="button button-bright" href="#try">Try a turn <span aria-hidden="true">↘</span></a>
+          <p class="meta hero-meta"><span data-zh="RelayJar 团队">Team RelayJar</span> <span class="hero-meta-separator" aria-hidden="true"></span> <span data-zh="R3.1 样机">R3.1 prototype</span></p>
+          <h1 id="hero-title"><span data-zh="稳住罐身，">Give each</span><br><span data-zh="再">hand </span><em data-zh="拧盖。">a job.</em></h1>
+          <p class="hero-intro" data-zh="一只手稳住罐身，另一只手拧盖。接力罐用于探索在监督下进行卒中后双手练习时，稳罐手需要多少辅助。">One hand steadies the jar. The other turns the lid. Relay Can lets us explore how much support to give the holding hand during supervised practice after stroke.</p>
+          <a class="button button-bright" href="#try"><span data-zh="试着拧一次">Try a turn</span> <span aria-hidden="true">↘</span></a>
         </div>
         <figure class="hero-figure">
           <div class="hero-halo" aria-hidden="true"></div>
-          <img src="relay-can-orbital.webp" alt="R3.1 CAD rendering showing the captive lid, grip and flared selector base." width="888" height="1340" fetchpriority="high">
-          <figcaption>R3.1 CAD render</figcaption>
+          <img src="relay-can-orbital.webp" alt="R3.1 CAD rendering showing the captive lid, grip and flared selector base." data-zh-alt="R3.1 CAD 图，展示防脱盖、握持区与带档位拨片的底座。" width="888" height="1340" fetchpriority="high">
+          <figcaption data-zh="R3.1 CAD 渲染图">R3.1 CAD render</figcaption>
         </figure>
       </div>
       <div class="wrap hero-facts">
-        <div><strong>3</strong><span>Base support levels</span></div>
-        <div><strong>1</strong><span>Lid preset</span></div>
-        <div><strong>2</strong><span>Separate angle readings</span></div>
+        <div><strong>3</strong><span data-zh="档底座助稳">Base support levels</span></div>
+        <div><strong>1</strong><span data-zh="种盖端预设">Lid preset</span></div>
+        <div><strong>2</strong><span data-zh="路独立角度读数">Separate angle readings</span></div>
       </div>
     </section>
 
     <section class="workbench section-padding" id="try" aria-labelledby="try-title">
       <div class="wrap">
         <div class="split-heading">
-          <h2 id="try-title">Try the turn.</h2>
-          <p>See how holding and turning work together. Change the base support and watch the lid and core move on separate dials.</p>
+          <h2 id="try-title" data-zh="试着拧一次。">Try the turn.</h2>
+          <p data-zh="看看稳罐和拧盖怎么配合。切换底座助稳档位，观察罐盖与罐芯在两只表盘上的变化。">See how holding and turning work together. Change the base support and watch the lid and core move on separate dials.</p>
         </div>
         <div class="training" id="turn-demo" aria-describedby="training-instructions">
           <div class="training-display">
-            <p class="meta simulation-label">Simulated input · Illustrative angles</p>
+            <p class="meta simulation-label" data-zh="模拟输入 · 角度仅作示意">Simulated input · Illustrative angles</p>
             <div class="training-visual" id="training-visual" aria-hidden="true">
               <div class="dial dial-lid"><i class="needle"></i></div>
               <div class="dial dial-core"><i class="needle"></i></div>
@@ -64,30 +74,30 @@
               <span class="dial-goal">60°</span>
             </div>
             <dl class="training-values">
-              <div><dt>Lid turn</dt><dd id="training-cap-value">0°</dd></div>
-              <div><dt>Core movement</dt><dd id="training-core-value">0°</dd></div>
-              <div><dt>Accepted turns</dt><dd><output id="training-score" aria-live="off">0</output></dd></div>
+              <div><dt data-zh="盖端转角">Lid turn</dt><dd id="training-cap-value">0°</dd></div>
+              <div><dt data-zh="罐芯转角">Core movement</dt><dd id="training-core-value">0°</dd></div>
+              <div><dt data-zh="有效动作">Accepted turns</dt><dd><output id="training-score" aria-live="off">0</output></dd></div>
             </dl>
           </div>
           <div class="training-controls">
             <fieldset class="support-toggle">
-              <legend>Base support</legend>
+              <legend data-zh="底座助稳">Base support</legend>
               <div>
-                <label><input type="radio" name="assist" value="low"><span>Low</span></label>
-                <label><input type="radio" name="assist" value="medium" checked><span>Medium</span></label>
-                <label><input type="radio" name="assist" value="high"><span>High</span></label>
+                <label><input type="radio" name="assist" value="low"><span data-zh="低">Low</span></label>
+                <label><input type="radio" name="assist" value="medium" checked><span data-zh="中">Medium</span></label>
+                <label><input type="radio" name="assist" value="high"><span data-zh="高">High</span></label>
               </div>
             </fieldset>
-            <button class="hold-button" type="button" id="training-hold" aria-pressed="false">Hold the jar</button>
+            <button class="hold-button" type="button" id="training-hold" aria-pressed="false" data-zh="稳住罐身">Hold the jar</button>
             <div class="training-slider">
-              <label for="training-lid">Turn the lid</label>
+              <label for="training-lid" data-zh="拧动罐盖">Turn the lid</label>
               <input type="range" id="training-lid" min="0" max="65" step="1" value="0">
               <div aria-hidden="true"><span>0°</span><span>65°</span></div>
             </div>
             <p class="training-status" id="training-status" role="status" aria-live="polite">Hold the jar to begin.</p>
-            <button class="reset-button" type="button" id="training-reset">Reset motion <span aria-hidden="true">↺</span></button>
-            <p id="training-instructions" class="micro">Select Hold the jar and turn toward 60°. Return to zero and switch off the hold before the next turn.</p>
-            <noscript><p>Enable JavaScript to use the dials.</p></noscript>
+            <button class="reset-button" type="button" id="training-reset"><span data-zh="动作回零">Reset motion</span> <span aria-hidden="true">↺</span></button>
+            <p id="training-instructions" class="micro" data-zh="点「稳住罐身」，把罐盖拧向 60°。下一次练习前，先让罐盖回零再松手。">Select Hold the jar and turn toward 60°. Return to zero and switch off the hold before the next turn.</p>
+            <noscript><p data-zh="启用 JavaScript 后即可操作表盘。">Enable JavaScript to use the dials.</p></noscript>
           </div>
         </div>
       </div>
@@ -96,31 +106,36 @@
     <section class="design section-padding" id="design" aria-labelledby="design-title">
       <div class="wrap">
         <div class="split-heading">
-          <h2 id="design-title">See what moves.</h2>
-          <p>A manual selector varies friction at the base while keeping the lid preset. The design tracks the lid relative to the core and the core relative to the shell.</p>
+          <h2 id="design-title" data-zh="拆开看结构。">See what moves.</h2>
+          <p data-zh="手拨档位改变底座摩擦，盖端预设保持一致。两路角度分别记录罐盖相对罐芯、罐芯相对外壳的转动。">A manual selector varies friction at the base while keeping the lid preset. The design tracks the lid relative to the core and the core relative to the shell.</p>
         </div>
         <div class="assembly">
           <figure class="assembly-figure">
-            <figcaption id="assembly-revision">R3.1 CAD · Selected components</figcaption>
-            <canvas id="exploded-model" role="img" aria-label="Interactive R3.1 model showing the lid, grip and base. Move the controls to rotate or pull apart the assembly."></canvas>
+            <figcaption id="assembly-revision" data-zh="R3.1 CAD · 主要部件">R3.1 CAD · Selected components</figcaption>
+            <canvas id="exploded-model" role="img" aria-label="Interactive R3.1 model showing the lid, grip and base. Move the controls to rotate or pull apart the assembly." data-zh-aria-label="R3.1 互动模型展示罐盖、握持区和底座。可用控件旋转、拆解或放大。"></canvas>
             <span class="assembly-indicator" id="assembly-indicator" aria-hidden="true">ASSEMBLED</span>
-            <noscript><p>Enable JavaScript to explore the assembly.</p></noscript>
+            <noscript><p data-zh="启用 JavaScript 后即可查看三维装配。">Enable JavaScript to explore the assembly.</p></noscript>
           </figure>
           <div class="assembly-tools">
-            <div class="assembly-mode" role="group" aria-label="Assembly state">
-              <button type="button" id="assembled" aria-pressed="true">Assembled</button>
-              <button type="button" id="separated" aria-pressed="false">Exploded</button>
+            <div class="assembly-mode" role="group" aria-label="Assembly state" data-zh-aria-label="装配状态">
+              <button type="button" id="assembled" aria-pressed="true" data-zh="合装">Assembled</button>
+              <button type="button" id="separated" aria-pressed="false" data-zh="爆炸图">Exploded</button>
             </div>
-            <label for="spread">Disassembly</label>
+            <label for="spread" data-zh="拆解程度">Disassembly</label>
             <input type="range" id="spread" min="0" max="100" value="0">
-            <label for="orbit">View angle</label>
+            <label for="orbit" data-zh="观察角度">View angle</label>
             <input type="range" id="orbit" min="-180" max="180" value="-24">
-            <div class="assembly-parts" role="group" aria-label="Highlight a part">
-              <button type="button" data-part="cap" aria-pressed="false"><i></i><span><strong>Captive lid</strong><small>Stays attached between turns.</small></span><b aria-hidden="true">↗</b></button>
-              <button type="button" data-part="cam" aria-pressed="false"><i></i><span><strong>Lid guide and stop</strong><small>Design target near 60°, stop near 65°.</small></span><b aria-hidden="true">↗</b></button>
-              <button type="button" data-part="grip" aria-pressed="false"><i></i><span><strong>Grip and motion sensing</strong><small>Designed to detect grip and read both angles.</small></span><b aria-hidden="true">↗</b></button>
-              <button type="button" data-part="assist" aria-pressed="false"><i></i><span><strong>Assistance selector</strong><small>Lift, choose a level, and lock it.</small></span><b aria-hidden="true">↗</b></button>
-              <button type="button" data-part="base" aria-pressed="false"><i></i><span><strong>Fixed shell</strong><small>Houses the electronics and rear USB-C port.</small></span><b aria-hidden="true">↗</b></button>
+            <div class="zoom-label">
+              <label for="zoom" data-zh="缩放">Zoom</label>
+              <output id="zoom-value" for="zoom" aria-hidden="true">100%</output>
+            </div>
+            <input type="range" id="zoom" min="60" max="160" step="5" value="100" aria-controls="exploded-model">
+            <div class="assembly-parts" role="group" aria-label="Highlight a part" data-zh-aria-label="高亮部件">
+              <button type="button" data-part="cap" aria-pressed="false"><i></i><span><strong data-zh="防脱罐盖">Captive lid</strong><small data-zh="连续练习时罐盖保持连接。">Stays attached between turns.</small></span><b aria-hidden="true">↗</b></button>
+              <button type="button" data-part="cam" aria-pressed="false"><i></i><span><strong data-zh="盖端导向与限位">Lid guide and stop</strong><small data-zh="动作目标约 60°，机械限位约 65°。">Design target near 60°, stop near 65°.</small></span><b aria-hidden="true">↗</b></button>
+              <button type="button" data-part="grip" aria-pressed="false"><i></i><span><strong data-zh="握持与转动检测">Grip and motion sensing</strong><small data-zh="用于检测握持和读出两路角度。">Designed to detect grip and read both angles.</small></span><b aria-hidden="true">↗</b></button>
+              <button type="button" data-part="assist" aria-pressed="false"><i></i><span><strong data-zh="助稳档位拨片">Assistance selector</strong><small data-zh="抬起拨片，选档后锁定。">Lift, choose a level, and lock it.</small></span><b aria-hidden="true">↗</b></button>
+              <button type="button" data-part="base" aria-pressed="false"><i></i><span><strong data-zh="固定外壳">Fixed shell</strong><small data-zh="容纳电路，后侧留出 USB-C 接口。">Houses the electronics and rear USB-C port.</small></span><b aria-hidden="true">↗</b></button>
             </div>
           </div>
         </div>
@@ -130,27 +145,27 @@
     <section class="design-log section-padding" id="log" aria-labelledby="log-title">
       <div class="wrap">
         <div class="split-heading">
-          <h2 id="log-title">From bench to jar.</h2>
-          <p>The design changed as we worked out what to measure, where to hold, and where to put the feedback.</p>
+          <h2 id="log-title" data-zh="从台架到整瓶。">From bench to jar.</h2>
+          <p data-zh="我们通过几版设计逐步确定要测什么、手握在哪里，以及反馈放在哪里。">The design changed as we worked out what to measure, where to hold, and where to put the feedback.</p>
         </div>
         <ol class="log-grid">
           <li>
-            <figure class="log-image log-rig"><img src="relay-can-v1-cutaway.webp" width="762" height="618" alt="V1 CAD cutaway with the grip, lid and separate measurement locations exposed." loading="lazy"></figure>
-            <p class="meta"><span>V1</span> Test rig design</p>
-            <h3>Separate the measurements.</h3>
-            <p>The tabletop rig gave the lid, base and grip their own measurement locations.</p>
+            <figure class="log-image log-rig"><img src="relay-can-v1-cutaway.webp" width="762" height="618" alt="V1 CAD cutaway with the grip, lid and separate measurement locations exposed." data-zh-alt="V1 CAD 剖面，展示握持环、盖端与分开的测量位置。" loading="lazy"></figure>
+            <p class="meta"><span>V1</span> <span data-zh="台架设计">Test rig design</span></p>
+            <h3 data-zh="把测量分开。">Separate the measurements.</h3>
+            <p data-zh="桌面台架给盖端、底座和握持各自预留了测量位置。">The tabletop rig gave the lid, base and grip their own measurement locations.</p>
           </li>
           <li>
-            <figure class="log-image log-cup"><img src="development-v2.webp" width="684" height="684" alt="V2 design concept with a compact cup silhouette and a small front screen." loading="lazy"></figure>
-            <p class="meta"><span>V2</span> Cup concept</p>
-            <h3>Find a comfortable grip.</h3>
-            <p>The cup design narrowed the body. Paper templates helped us plan the grip and check where the screen would sit.</p>
+            <figure class="log-image log-cup"><img src="development-v2.webp" width="684" height="684" alt="V2 design concept with a compact cup silhouette and a small front screen." data-zh-alt="V2 杯形概念图，罐身较窄，前方有一块小屏。" loading="lazy"></figure>
+            <p class="meta"><span>V2</span> <span data-zh="杯形方案">Cup concept</span></p>
+            <h3 data-zh="找到好握的位置。">Find a comfortable grip.</h3>
+            <p data-zh="杯形方案收窄了罐身。纸模用来规划握持位置和查看屏幕的位置。">The cup design narrowed the body. Paper templates helped us plan the grip and check where the screen would sit.</p>
           </li>
           <li>
-            <figure class="log-image log-wired"><img src="relay-can-port.webp" width="1250" height="710" alt="R3.1 CAD detail showing the reserved rear USB-C location in the fixed base." loading="lazy"></figure>
-            <p class="meta"><span>R3.1</span> Wired design</p>
-            <h3>Move feedback out of the way.</h3>
-            <p>A life-size paper model led us to put the exercise on a nearby computer and plan a separate settings module for the jar.</p>
+            <figure class="log-image log-wired"><img src="relay-can-port.webp" width="1250" height="710" alt="R3.1 CAD detail showing the reserved rear USB-C location in the fixed base." data-zh-alt="R3.1 固定底座细节，标出后侧 USB-C 的预留位置。" loading="lazy"></figure>
+            <p class="meta"><span>R3.1</span> <span data-zh="有线样机">Wired design</span></p>
+            <h3 data-zh="把反馈移出握持区。">Move feedback out of the way.</h3>
+            <p data-zh="等比例纸模让我们决定把练习画面放到旁边的电脑上，并给罐身单独规划一个设置模块。">A life-size paper model led us to put the exercise on a nearby computer and plan a separate settings module for the jar.</p>
           </li>
         </ol>
       </div>
@@ -160,20 +175,20 @@
       <div class="wrap practice-layout">
         <div class="practice-visual">
           <figure class="game-preview">
-            <img src="harbor-preview.webp" width="1100" height="610" alt="A boat in a marked channel between rocky islands in the RelayJar Harbor browser game." loading="eager" decoding="async">
-            <figcaption>RelayJar Harbor · Lighthouse Route</figcaption>
+            <img src="harbor-preview.webp" width="1100" height="610" alt="A boat in a marked channel between rocky islands in the RelayJar Harbor browser game." data-zh-alt="灯塔群岛浏览器游戏中，小船沿着岩岛之间的标记航线行驶。" loading="eager" decoding="async">
+            <figcaption data-zh="灯塔群岛 · 灯塔航线">RelayJar Harbor · Lighthouse Route</figcaption>
           </figure>
           <figure class="setup-preview">
-            <img src="settings-pod-studio.webp" width="717" height="499" alt="CAD model of the detachable settings pod." loading="eager" decoding="async">
-            <figcaption>Detachable settings display · CAD</figcaption>
+            <img src="settings-pod-studio.webp" width="717" height="499" alt="CAD model of the detachable settings pod." data-zh-alt="可拆卸设置盒的 CAD 模型。" loading="eager" decoding="async">
+            <figcaption data-zh="可拆设置屏 · CAD">Detachable settings display · CAD</figcaption>
           </figure>
         </div>
         <div class="practice-copy">
-          <h2 id="practice-title">Hands on the jar.<br>Eyes on the task.</h2>
-          <p>The computer shows the exercise and larger feedback. A detachable display on the jar is planned for the assistance level and connection status.</p>
-          <p>In RelayJar Harbor, steer through buoys, line up with a dock, or time a turn to collect drifting lights.</p>
-          <a class="button button-bright" href="https://michaelma0102.github.io/relayjar-harbor/" aria-describedby="game-instructions">Play RelayJar Harbor <span aria-hidden="true">↗</span></a>
-          <p class="micro" id="game-instructions">The game opens in Chinese. Use the slider or hold the left or right arrow key to steer. Press Home or tap <span lang="zh-CN">回零</span> to return to zero.</p>
+          <h2 id="practice-title"><span data-zh="手稳住罐子。">Hands on the jar.</span><br><span data-zh="眼睛看任务。">Eyes on the task.</span></h2>
+          <p data-zh="电脑显示练习和大字反馈。瓶身可拆小屏计划显示助稳档位和连接状态。">The computer shows the exercise and larger feedback. A detachable display on the jar is planned for the assistance level and connection status.</p>
+          <p data-zh="在灯塔群岛里，可以穿过浮标、对准码头，也可以把握拧动时机捕捞漂流灯。">In RelayJar Harbor, steer through buoys, line up with a dock, or time a turn to collect drifting lights.</p>
+          <a class="button button-bright" href="https://michaelma0102.github.io/relayjar-harbor/" aria-describedby="game-instructions"><span data-zh="试玩灯塔群岛">Play RelayJar Harbor</span> <span aria-hidden="true">↗</span></a>
+          <p class="micro" id="game-instructions"><span data-zh="拖动滑杆或按住左右方向键转向。按 Home 或点击">The game opens in Chinese. Use the slider or hold the left or right arrow key to steer. Press Home or tap</span> <span lang="zh-CN">回零</span><span data-zh="即可复位。"> to return to zero.</span></p>
         </div>
       </div>
     </section>
@@ -181,26 +196,26 @@
     <section class="evidence section-padding" id="evidence" aria-labelledby="evidence-title">
       <div class="wrap">
         <div class="split-heading">
-          <h2 id="evidence-title">What’s on the bench.</h2>
-          <p>Relay Can is a student prototype. The team is moving from fit checks and software trials to an assembled bottle.</p>
+          <h2 id="evidence-title" data-zh="我们验证到哪一步。">What’s on the bench.</h2>
+          <p data-zh="接力罐是学生研发的样机。我们正在从试配和软件测试推进到整瓶装配。">Relay Can is a student prototype. The team is moving from fit checks and software trials to an assembled bottle.</p>
         </div>
         <div class="evidence-grid">
-          <article><h3>Physical samples</h3><p>Life-size paper model, printed hole gauge and follower cup.</p></article>
-          <article><h3>Digital checks</h3><p>CAD clearances and USB feedback tested with simulated inputs.</p></article>
-          <article><h3>Next measurements</h3><p>Base breakaway at three settings, lid startup torque, and on-device counting against video.</p></article>
+          <article><h3 data-zh="实体样件">Physical samples</h3><p data-zh="等比例纸模、打印量孔块和随动杯。">Life-size paper model, printed hole gauge and follower cup.</p></article>
+          <article><h3 data-zh="数字检查">Digital checks</h3><p data-zh="已做 CAD 净空检查，并用模拟输入测试了 USB 反馈。">CAD clearances and USB feedback tested with simulated inputs.</p></article>
+          <article><h3 data-zh="接下来要测">Next measurements</h3><p data-zh="测三档底座起滑、盖端起始力矩，并用视频核对真机计数。">Base breakaway at three settings, lid startup torque, and on-device counting against video.</p></article>
         </div>
         <div class="credits">
           <section aria-labelledby="team-title">
-            <h3 id="team-title">Team RelayJar</h3>
-            <p>We started with an ordinary jar and asked if we could make it easier to hold steady at the same lid setting.</p>
-            <p>Four students working across systems testing, mechanics, sourcing and market research, and interaction design.</p>
+            <h3 id="team-title" data-zh="RelayJar 团队">Team RelayJar</h3>
+            <p data-zh="我们从一个普通罐子出发，想知道盖端设定保持一致时，能不能让罐身更容易握稳。">We started with an ordinary jar and asked if we could make it easier to hold steady at the same lid setting.</p>
+            <p data-zh="四位学生分工负责系统测试、机械设计、采购与市场研究，以及交互设计。">Four students working across systems testing, mechanics, sourcing and market research, and interaction design.</p>
           </section>
           <section aria-labelledby="research-title">
-            <h3 id="research-title">Research behind the task</h3>
+            <h3 id="research-title" data-zh="任务设计参考">Research behind the task</h3>
             <ul>
-              <li><a href="https://doi.org/10.1080/09638280802358357">Wu et al. · Two-handed jar opening after stroke</a></li>
-              <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9638932/">Johnson et al. · Bimanual assessment</a></li>
-              <li><a href="https://doi.org/10.1177/2055668317729637">Hussain et al. · The SITAR instrumented jar</a></li>
+              <li><a href="https://doi.org/10.1080/09638280802358357" data-zh="Wu 等 · 卒中后的双手开罐动作">Wu et al. · Two-handed jar opening after stroke</a></li>
+              <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9638932/" data-zh="Johnson 等 · 双手活动评估">Johnson et al. · Bimanual assessment</a></li>
+              <li><a href="https://doi.org/10.1177/2055668317729637" data-zh="Hussain 等 · SITAR 传感罐">Hussain et al. · The SITAR instrumented jar</a></li>
             </ul>
           </section>
         </div>
@@ -210,9 +225,9 @@
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <a class="logo" href="#main"><span class="logo-mark" aria-hidden="true"></span>Relay Can</a>
-      <p>Student review draft. OpenAI Codex assisted with the site, copy and CAD visuals.</p>
-      <a href="#main">Back to top ↑</a>
+      <a class="logo" href="#main"><span class="logo-mark" aria-hidden="true"></span><span data-zh="接力罐">Relay Can</span></a>
+      <p data-zh="学生审阅稿。OpenAI Codex 辅助了网站制作、文案和 CAD 视觉呈现。">Student review draft. OpenAI Codex assisted with the site, copy and CAD visuals.</p>
+      <a href="#main" data-zh="回到顶部 ↑">Back to top ↑</a>
     </div>
   </footer>
 </body>

@@ -73,7 +73,6 @@ const cadLabels = ['cap', 'cam', 'grip', 'assist', 'base'].map(group => {
   const part = cad.find(item => item.group === group && item.anchor);
   return part ? { part, anchor: part.anchor } : null;
 }).filter(Boolean);
-if (!cad.length) document.querySelector('#assembly-revision').textContent = 'Assembly sketch';
 
 function polygon(ctx, points) {
   ctx.beginPath();
@@ -85,6 +84,7 @@ function renderer(canvas) {
   let spread = 0;
   let angle = -24;
   let selection = '';
+  let zoom = 1;
   const engineered = cad.length > 0;
   const ctx = canvas.getContext('2d');
   if (!ctx) return { update() {} };
@@ -106,8 +106,9 @@ function renderer(canvas) {
     const pitch = .34 - .12 * spread;
     const tilt = Math.sin(pitch);
     const up = Math.cos(pitch);
-    const scale = Math.min((width - 32) / (engineered ? 150 + spread * 60 : 155),
+    const fitScale = Math.min((width - 32) / (engineered ? 150 + spread * 60 : 155),
       (height - 76) / (190 + spread * (engineered ? 220 : 100)));
+    const scale = fitScale * zoom;
     const centerX = width / 2;
     const centerY = height * .49;
     const centerHeight = (150 + (engineered ? 210 : rise.cap) * spread) / 2;
@@ -266,10 +267,11 @@ function renderer(canvas) {
   }
 
   new ResizeObserver(draw).observe(canvas);
-  return { update(nextSpread, nextAngle, nextSelection) {
+  return { update(nextSpread, nextAngle, nextSelection, nextZoom) {
     spread = nextSpread;
     angle = nextAngle;
     selection = nextSelection;
+    zoom = nextZoom;
     draw();
   } };
 }
@@ -277,23 +279,45 @@ function renderer(canvas) {
 const model = renderer(document.querySelector('#exploded-model'));
 const spreadControl = document.querySelector('#spread');
 const orbit = document.querySelector('#orbit');
+const zoomControl = document.querySelector('#zoom');
+const zoomValue = document.querySelector('#zoom-value');
 const assembled = document.querySelector('#assembled');
 const separated = document.querySelector('#separated');
 const indicator = document.querySelector('#assembly-indicator');
+const revision = document.querySelector('#assembly-revision');
 const partButtons = [...document.querySelectorAll('[data-part]')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const assemblyText = {
+  en: {
+    sketch: 'Assembly sketch',
+    assembled: 'ASSEMBLED',
+    exploded: 'EXPLODED',
+    status: percent => `${percent}% SEPARATED`,
+    separation: percent => `${percent}% separated`
+  },
+  zh: {
+    sketch: '装配示意图',
+    assembled: '已组装',
+    exploded: '已拆解',
+    status: percent => `拆解 ${percent}%`,
+    separation: percent => `拆解程度 ${percent}%`
+  }
+};
 let spread = 0;
 let selection = '';
 let motion = 0;
 
 function render() {
-  model.update(spread, Number(orbit.value), selection);
+  const text = document.documentElement.lang.toLowerCase().startsWith('zh') ? assemblyText.zh : assemblyText.en;
+  const zoomPercent = zoomControl?.valueAsNumber ?? 100;
+  model.update(spread, orbit.valueAsNumber, selection, zoomPercent / 100);
   const percent = spread === 0 ? 0 : spread === 1 ? 100 : Math.min(99, Math.max(1, Math.round(spread * 100)));
   spreadControl.value = String(percent);
-  spreadControl.setAttribute('aria-valuetext', `${spreadControl.value}% separated`);
+  spreadControl.setAttribute('aria-valuetext', text.separation(percent));
   assembled.setAttribute('aria-pressed', String(spread === 0));
   separated.setAttribute('aria-pressed', String(spread === 1));
-  indicator.textContent = spread === 0 ? 'ASSEMBLED' : spread === 1 ? 'EXPLODED' : `${spreadControl.value}% SEPARATED`;
+  indicator.textContent = spread === 0 ? text.assembled : spread === 1 ? text.exploded : text.status(percent);
+  if (!cad.length && revision) revision.textContent = text.sketch;
   partButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.part === selection)));
 }
 
@@ -324,9 +348,21 @@ spreadControl.addEventListener('input', () => {
   render();
 });
 orbit.addEventListener('input', render);
+document.addEventListener('relay-language-change', render);
+if (zoomControl) {
+  const updateZoom = () => {
+    const percent = `${zoomControl.valueAsNumber}%`;
+    zoomControl.setAttribute('aria-valuetext', percent);
+    if (zoomValue) zoomValue.textContent = percent;
+    render();
+  };
+  zoomControl.addEventListener('input', updateZoom);
+  updateZoom();
+} else {
+  render();
+}
 partButtons.forEach(button => button.addEventListener('click', () => {
   selection = selection === button.dataset.part ? '' : button.dataset.part;
   if (selection && spread < .86) moveTo(1);
   else render();
 }));
-render();
