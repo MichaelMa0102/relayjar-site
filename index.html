@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore Relay Can, a student-designed prototype for supervised practice with a two-handed jar turn." data-zh-content="了解接力罐。学生团队设计的双手拧罐练习样机，面向监督下的练习。">
-  <meta name="theme-color" content="#081922">
+  <meta name="theme-color" content="#091e2a">
   <title data-zh="接力罐 · 双手协调练习样机">Relay Can — A two-handed practice prototype</title>
-  <link rel="stylesheet" href="product.css?v=20261210-shore">
+  <link rel="stylesheet" href="product.css?v=20261210-studio">
   <script defer src="language.js?v=20261210"></script>
-  <script defer src="scenic-motion.js?v=20261210-shore"></script>
+  <script defer src="scroll-story.js?v=20261210"></script>
   <script defer src="turn-demo.js?v=20261210"></script>
   <script defer src="wired-cad-mesh.js"></script>
   <script defer src="product.js?v=20261210"></script>
@@ -31,66 +31,52 @@
             <option value="zh" lang="zh-CN">简体中文</option>
           </select>
         </label>
-        <a class="header-action" href="#try"><span data-zh="试着拧一次">Try a turn</span> <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <div class="shore-story">
+    <div class="intro-story">
       <section class="hero" id="hero" aria-labelledby="hero-title">
-        <div class="shore-media" aria-hidden="true">
-          <video id="shore-video" width="1672" height="941" muted loop playsinline preload="none" poster="harbor-shore.webp" data-src="harbor-shore-loop.mp4" aria-hidden="true"></video>
-        </div>
+        <div class="hero-backdrop" aria-hidden="true"></div>
         <div class="wrap hero-inner">
           <div class="hero-copy">
-            <p class="meta hero-meta"><span data-zh="RelayJar 团队">Team RelayJar</span><span class="hero-meta-separator" aria-hidden="true"></span><span data-zh="R3.1 样机">R3.1 prototype</span></p>
-            <h1 id="hero-title"><span data-zh="稳住罐身，">Give each hand</span> <em data-zh="再拧盖。">a job.</em></h1>
-            <p class="hero-intro" data-zh="一只手稳住罐身，另一只手拧盖。接力罐用于探索在监督下进行卒中后双手练习时，稳罐手需要多少辅助。">One hand steadies the jar. The other turns the lid. Relay Can explores how much support to give the holding hand during supervised practice after stroke.</p>
+            <p class="meta hero-meta" data-zh="R3.1 双手练习样机">R3.1 · Two-handed practice prototype</p>
+            <h1 id="hero-title"><span data-zh="稳住罐身，">Hold steady.</span> <em data-zh="再拧盖。">Then turn.</em></h1>
+            <p class="hero-intro" data-zh="一只手稳住罐身，另一只手拧盖。接力罐用三档底座助稳，探索卒中后监督练习中，稳罐的手需要多少辅助。">One hand steadies the jar. The other turns the lid. Relay Can uses three levels of support to explore what the holding hand needs during supervised practice after stroke.</p>
+            <div class="hero-actions">
+              <a class="button button-bright" href="#try"><span data-zh="试着拧一次">Try a turn</span><span aria-hidden="true">↘</span></a>
+              <a class="hero-index" href="#overview"><span data-zh="探索接力罐">Explore Relay Can</span><span aria-hidden="true">↓</span></a>
+            </div>
           </div>
           <figure class="hero-figure">
+            <div class="turn-trace" aria-hidden="true"></div>
             <img src="relay-can-studio.webp" alt="R3.1 CAD rendering showing the captive lid, grip and selector base." data-zh-alt="R3.1 CAD 图，展示防脱盖、握持区与助稳拨片底座。" width="780" height="1310" fetchpriority="high">
+            <div class="turn-target"><strong>60°</strong><span data-zh="目标转角">Target turn</span></div>
             <figcaption data-zh="R3.1 CAD 渲染">R3.1 CAD render</figcaption>
           </figure>
-          <a class="shore-button" href="#overview"><span data-zh="探索接力罐">Explore Relay Can</span><span aria-hidden="true">↓</span></a>
-          <button id="shore-motion" class="shore-motion" type="button" hidden>
-            <span class="motion-icon" aria-hidden="true"></span>
-            <span id="shore-motion-label">Pause motion</span>
-          </button>
         </div>
       </section>
 
-      <section id="overview" class="shore-overview" aria-labelledby="overview-title">
+      <section id="overview" aria-labelledby="overview-title">
         <div class="wrap overview-inner">
-          <h2 id="overview-title" data-zh="一次拧盖，三种看法。">One turn, three perspectives.</h2>
-          <div class="overview-cards">
-            <a class="overview-card" href="#try">
-              <h3 data-zh="三档助稳">Three support levels</h3>
-              <p data-zh="盖端预设不变。换三档底座助稳，试试稳罐难度怎么变。">Keep the lid preset and try how three base settings change the work of the holding hand.</p>
-              <span class="overview-link"><span data-zh="试着拧一次">Try a turn</span><b aria-hidden="true">↘</b></span>
-            </a>
-            <a class="overview-card" href="#design">
-              <h3 data-zh="两路读角">Two angle readings</h3>
-              <p data-zh="分别看罐盖转了多少，以及罐芯有没有跟转。可拆开或放大模型。">See the lid turn and the core follow separately. Pull apart the CAD model to see what moves.</p>
-              <span class="overview-link"><span data-zh="查看结构">Inspect the model</span><b aria-hidden="true">↘</b></span>
-            </a>
-            <a class="overview-card" href="#practice">
-              <h3 data-zh="看得见的反馈">Feedback in view</h3>
-              <p data-zh="手留在罐子上，眼睛看外接屏。在灯塔群岛里体会盖角怎么控制小船。">Keep both hands on the jar and watch the computer. See how a lid turn can steer a boat in RelayJar Harbor.</p>
-              <span class="overview-link"><span data-zh="查看训练画面">See the exercise</span><b aria-hidden="true">↘</b></span>
-            </a>
-          </div>
+          <h2 class="meta" id="overview-title" data-zh="探索接力罐">Explore the prototype</h2>
+          <nav class="overview-links" aria-labelledby="overview-title">
+            <a href="#try"><span data-zh="试着拧一次">Try a turn</span><span aria-hidden="true">↘</span></a>
+            <a href="#design"><span data-zh="拆开看结构">Inspect the model</span><span aria-hidden="true">↘</span></a>
+            <a href="#practice"><span data-zh="看看灯塔群岛">See the Harbor exercise</span><span aria-hidden="true">↘</span></a>
+          </nav>
         </div>
       </section>
     </div>
 
-    <section class="workbench section-padding" id="try" aria-labelledby="try-title">
+    <section class="workbench section-padding" id="try" aria-labelledby="try-title" data-scroll-chapter>
       <div class="wrap">
-        <div class="split-heading">
-          <h2 id="try-title" data-zh="试着拧一次。">Try the turn.</h2>
-          <p data-zh="看看稳罐和拧盖怎么配合。切换底座助稳档位，观察罐盖与罐芯在两只表盘上的变化。">See how holding and turning work together. Change the base support and watch the lid and core move on separate dials.</p>
-        </div>
         <div class="training" id="turn-demo" aria-describedby="training-instructions">
+          <div class="workbench-heading">
+            <h2 id="try-title" data-zh="试着拧一次。">Try the turn.</h2>
+            <p data-zh="换一档底座助稳，看看拧盖时罐芯会不会跟着转。">Change the base support and see how much the core moves as you turn the lid.</p>
+          </div>
           <div class="training-display">
             <p class="meta simulation-label" data-zh="模拟输入 · 角度仅作示意">Simulated input · Illustrative angles</p>
             <div class="training-visual" id="training-visual" aria-hidden="true">
@@ -130,9 +116,9 @@
       </div>
     </section>
 
-    <section class="design section-padding" id="design" aria-labelledby="design-title">
+    <section class="design section-padding" id="design" aria-labelledby="design-title" data-scroll-chapter>
       <div class="wrap">
-        <div class="split-heading">
+        <div class="design-heading">
           <h2 id="design-title" data-zh="拆开看结构。">See what moves.</h2>
           <p data-zh="手拨档位改变底座摩擦，盖端预设保持一致。两路角度分别记录罐盖相对罐芯、罐芯相对外壳的转动。">A manual selector varies friction at the base while keeping the lid preset. The design tracks the lid relative to the core and the core relative to the shell.</p>
         </div>
@@ -169,9 +155,28 @@
       </div>
     </section>
 
+    <section class="practice" id="practice" aria-labelledby="practice-title" data-scroll-chapter>
+      <div class="wrap practice-layout">
+        <div class="practice-copy">
+          <h2 id="practice-title"><span data-zh="拧一下，">Turn the lid.</span> <em data-zh="小船就转向。">Steer a boat.</em></h2>
+          <p data-zh="在灯塔群岛里，可以穿过浮标、对准码头，也可以把握拧动时机捕捞漂流灯。">In RelayJar Harbor, steer through buoys, line up with a dock, or time a turn to collect drifting lights.</p>
+          <a class="button button-bright" href="https://michaelma0102.github.io/relayjar-harbor/" aria-describedby="game-instructions"><span data-zh="试玩灯塔群岛">Play RelayJar Harbor</span> <span aria-hidden="true">↗</span></a>
+          <p class="micro" id="game-instructions"><span data-zh="拖动滑杆或按住左右方向键转向。按 Home 或点击">The game opens in Chinese. Use the slider or hold the left or right arrow key to steer. Press Home or tap</span> <span lang="zh-CN">回零</span><span data-zh="即可复位。"> to return to zero.</span></p>
+        </div>
+        <figure class="game-preview">
+          <img src="harbor-preview.webp" width="1100" height="610" alt="A boat in a marked channel between rocky islands in the RelayJar Harbor browser game." data-zh-alt="灯塔群岛浏览器游戏中，小船沿着岩岛之间的标记航线行驶。" loading="lazy" decoding="async">
+          <figcaption data-zh="灯塔群岛 · 灯塔航线">RelayJar Harbor · Lighthouse Route</figcaption>
+        </figure>
+        <figure class="setup-preview">
+          <img src="settings-pod-studio.webp" width="717" height="499" alt="CAD model of the detachable settings pod." data-zh-alt="可拆卸设置盒的 CAD 模型。" loading="lazy" decoding="async">
+          <figcaption data-zh="电脑显示练习和大字反馈。瓶身可拆小屏计划显示助稳档位和连接状态。">The computer shows the exercise and larger feedback. The planned detachable display shows the assistance level and connection status.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="design-log section-padding" id="log" aria-labelledby="log-title">
-      <div class="wrap">
-        <div class="split-heading">
+      <div class="wrap log-stage">
+        <div class="log-heading">
           <h2 id="log-title" data-zh="从台架到整瓶。">From bench to jar.</h2>
           <p data-zh="我们通过几版设计逐步确定要测什么、手握在哪里，以及反馈放在哪里。">The design changed as we worked out what to measure, where to hold, and where to put the feedback.</p>
         </div>
@@ -198,31 +203,9 @@
       </div>
     </section>
 
-    <section class="practice" id="practice" aria-labelledby="practice-title">
-      <div class="wrap practice-layout">
-        <div class="practice-visual">
-          <figure class="game-preview">
-            <img src="harbor-preview.webp" width="1100" height="610" alt="A boat in a marked channel between rocky islands in the RelayJar Harbor browser game." data-zh-alt="灯塔群岛浏览器游戏中，小船沿着岩岛之间的标记航线行驶。" loading="eager" decoding="async">
-            <figcaption data-zh="灯塔群岛 · 灯塔航线">RelayJar Harbor · Lighthouse Route</figcaption>
-          </figure>
-          <figure class="setup-preview">
-            <img src="settings-pod-studio.webp" width="717" height="499" alt="CAD model of the detachable settings pod." data-zh-alt="可拆卸设置盒的 CAD 模型。" loading="eager" decoding="async">
-            <figcaption data-zh="可拆设置屏 · CAD">Detachable settings display · CAD</figcaption>
-          </figure>
-        </div>
-        <div class="practice-copy">
-          <h2 id="practice-title"><span data-zh="手稳住罐子。">Hands on the jar.</span><br><span data-zh="眼睛看任务。">Eyes on the task.</span></h2>
-          <p data-zh="电脑显示练习和大字反馈。瓶身可拆小屏计划显示助稳档位和连接状态。">The computer shows the exercise and larger feedback. A detachable display on the jar is planned for the assistance level and connection status.</p>
-          <p data-zh="在灯塔群岛里，可以穿过浮标、对准码头，也可以把握拧动时机捕捞漂流灯。">In RelayJar Harbor, steer through buoys, line up with a dock, or time a turn to collect drifting lights.</p>
-          <a class="button button-bright" href="https://michaelma0102.github.io/relayjar-harbor/" aria-describedby="game-instructions"><span data-zh="试玩灯塔群岛">Play RelayJar Harbor</span> <span aria-hidden="true">↗</span></a>
-          <p class="micro" id="game-instructions"><span data-zh="拖动滑杆或按住左右方向键转向。按 Home 或点击">The game opens in Chinese. Use the slider or hold the left or right arrow key to steer. Press Home or tap</span> <span lang="zh-CN">回零</span><span data-zh="即可复位。"> to return to zero.</span></p>
-        </div>
-      </div>
-    </section>
-
     <section class="evidence section-padding" id="evidence" aria-labelledby="evidence-title">
       <div class="wrap">
-        <div class="split-heading">
+        <div class="evidence-heading">
           <h2 id="evidence-title" data-zh="我们验证到哪一步。">What’s on the bench.</h2>
           <p data-zh="接力罐是学生研发的样机。我们正在从试配和软件测试推进到整瓶装配。">Relay Can is a student prototype. The team is moving from fit checks and software trials to an assembled bottle.</p>
         </div>
@@ -253,7 +236,7 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <a class="logo" href="#main"><span class="logo-mark" aria-hidden="true"></span><span data-zh="接力罐">Relay Can</span></a>
-      <p data-zh="学生审阅稿。OpenAI Codex 辅助制作网站、文案和 CAD 图。海岸场景由 ImageGen 生成。">Student review draft. OpenAI Codex assisted with the site, copy and CAD visuals. The coastal scene was created with ImageGen.</p>
+      <p data-zh="学生审阅稿。OpenAI Codex 辅助制作网站、文案和 CAD 图。">Student review draft. OpenAI Codex assisted with the site, copy and CAD visuals.</p>
       <a href="#main" data-zh="回到顶部 ↑">Back to top ↑</a>
     </div>
   </footer>
