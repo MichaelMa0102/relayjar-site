@@ -2,7 +2,6 @@
 
 (() => {
   const root = document.documentElement;
-  const hero = document.getElementById('hero');
   const chapters = [...document.querySelectorAll('[data-scroll-chapter]')];
   const log = document.getElementById('log');
   const logStage = log.querySelector('.log-stage');
@@ -23,8 +22,6 @@
   function draw() {
     frame = 0;
     const height = window.innerHeight;
-    const heroBounds = hero.getBoundingClientRect();
-    const pushIn = clamp(-heroBounds.top / (Math.min(heroBounds.height, height) * .82));
     const chapterTops = chapters.map(chapter => chapter.getBoundingClientRect().top);
     const pinned = pinnedLog.matches;
     const logTop = log.getBoundingClientRect().top;
@@ -41,7 +38,6 @@
       reveal(-distance, -runway * .46, -runway * .73),
     ] : logCards.map(card => reveal(stageTop + card.offsetTop, height * .9, height * .59));
 
-    hero.style.setProperty('--push-in', (1 - (1 - pushIn) ** 2).toFixed(3));
     chapters.forEach((chapter, index) => {
       const top = chapterTops[index];
       chapter.style.setProperty('--heading-entry', reveal(top, height * .85, height * .28).toFixed(3));
