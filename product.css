@@ -372,17 +372,14 @@ html:lang(zh) .evidence-grid h3 { font-size: 1rem; letter-spacing: 0; }
 
 /* The viewport drives both anchor navigation and ordinary scrolling. */
 [data-scroll-story] :is(.workbench-heading, .design-heading, .practice-copy) { --arrival: var(--heading-entry, 1); }
-[data-scroll-story] :is(.training-display, .training-controls, .assembly, .game-preview, .setup-preview) { --arrival: var(--content-entry, 1); }
-[data-scroll-story] .log-grid > li { --arrival: var(--card-entry, 1); }
-[data-scroll-story] :is(.workbench-heading, .design-heading, .practice-copy, .training-display, .training-controls, .assembly, .game-preview, .setup-preview, .log-grid > li) {
+[data-scroll-story] :is(.training-display, .training-controls, .assembly) { --arrival: var(--content-entry, 1); }
+[data-scroll-story] :is(.workbench-heading, .design-heading, .practice-copy, .training-display, .training-controls, .assembly) {
   opacity: var(--arrival);
   transform: translateY(calc((1 - var(--arrival)) * 2.8rem));
 }
 [data-scroll-story] :is(.training-controls, .assembly, .practice-copy):focus-within { --arrival: 1; }
 
 @media (min-width: 961px) and (min-height: 720px) {
-  [data-scroll-story] .log-stage { position: sticky; top: clamp(1rem, 5svh, 3.75rem); }
-  [data-scroll-story] .design-log::after { content: ""; display: block; height: min(76svh, 40rem); }
   [data-scroll-story] .log-image { max-height: min(29svh, 18rem); }
 }
 
